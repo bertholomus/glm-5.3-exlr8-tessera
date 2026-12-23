@@ -52,7 +52,7 @@ This run passed count to 200 (3 of 3) and found the hidden fact in a 128K prompt
 - 183 requests finished with no errors and no loops.
 - At least 6.7 GiB of memory stayed free on every Spark.
 - The longest wait for an answer was 4.4 minutes (265 seconds).
-- The model found the right item in a long list 56 times out of 63. We asked two missed questions again with nothing else running, and it missed both again. Double-check facts it pulls from very long lists.
+- The model found the right item in a long list 56 times out of 63. In a second test it missed two more. We asked those two again with nothing else running, and it missed both again. Double-check facts it pulls from very long lists.
 
 ## Pictures
 

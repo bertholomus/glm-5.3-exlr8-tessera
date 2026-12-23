@@ -1,6 +1,7 @@
 # GLM-5.3 recipes for Tessera
 
 <!-- banner:start -->
+![GLM-5.3 recipes for Tessera](docs/banner.svg)
 <!-- banner:end -->
 
 Tested settings for running GLM-5.3 with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
@@ -10,6 +11,11 @@ Tested settings for running GLM-5.3 with [Tessera](https://github.com/kindlingai
 ## Measured speed
 
 <!-- speeds:start -->
+| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+|---|---|---|---|---|---|---|
+| 4x DGX Spark, 512 GB | [GLM-5.3 qh322](#4x-dgx-spark-512-gb-glm-53-qh322) | **67.0** | **74.1** (2 sessions) | **1,544** (32K) | 393,216 | 393,216 fp8 |
+
+Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
@@ -23,6 +29,15 @@ npm install -g @kindlingai/tessera@0.8.20
 Then copy the command for your hardware. The first start downloads the weights and can take hours.
 
 <!-- recipes:start -->
+### 4x DGX Spark, 512 GB: GLM-5.3 qh322
+
+[![GLM-5.3 qh322 on 4x DGX Spark, 512 GB: 67.0 tok/s for one session, 74.1 tok/s in total for 2 sessions, 1,544 tok/s prefill, 393,216 tokens of context](docs/cards/dgx-spark-4x.svg)](dgx-spark-4x/)
+
+Needs 4 tesserax processes, one per machine or GPU. See [dgx-spark-4x/README.md](dgx-spark-4x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/glm-5.3-exlr8-tessera#d6407d04e811019a31fcdf96b24275a143b92dce`.
+
+Tested: 2026-12-23 with tesserax 0.8.20. 3 sessions ran for 40 minutes: 183 requests finished with no errors, with prompts up to 167K tokens and at least 6.7 GiB of memory free on each Spark. It picked the wrong line in 7 of 63 long-list questions, and it often misreads pictures.
+
+**[Recipe and full results](dgx-spark-4x/)**
 <!-- recipes:end -->
 
 ## Connect your app
@@ -36,9 +51,21 @@ curl http://localhost:8000/v1/chat/completions \
 ```
 
 <!-- quality:start -->
+
 <!-- quality:end -->
 
 <!-- weights:start -->
+## The weights
+
+![How close these weights stay to the original](docs/weights.svg)
+
+| Weights | Used on | Size | KL divergence |
+|---|---|---|---|
+| **EXLR8 qh322** | 4x DGX Spark | 312 GB | 0.0316 |
+
+The numbers come from the [model card](https://huggingface.co/kindlingai/glm-5.3-exlr8-k2-k3-k4). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.
+
+**What the name means.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. qh322 means 3.22 bits per expert weight on average, with extra tuning that adds no size.
 <!-- weights:end -->
 
 ## Links

@@ -1,0 +1,96 @@
+{
+ "name": "GLM-5.3",
+ "sub": "Z.ai's 744B mixture of experts, for long agent and coding work.",
+ "weights": [
+  {
+   "title": "EXLR8 qh322",
+   "on": "4x DGX Spark"
+  }
+ ],
+ "curve": {
+  "title": "How close these weights stay to the original",
+  "sub": "KL divergence from Z.ai's BF16 model. Lower is closer. 0 is the original model.",
+  "x": "Size of the weights, GB",
+  "y": "KL divergence",
+  "points": [
+   [
+    201.0,
+    0.121
+   ],
+   [
+    224.0,
+    0.0979
+   ],
+   [
+    226.0,
+    0.0939
+   ],
+   [
+    238.0,
+    0.0795
+   ],
+   [
+    258.0,
+    0.0571
+   ],
+   [
+    266.0,
+    0.0498
+   ],
+   [
+    274.0,
+    0.0446
+   ],
+   [
+    274.0,
+    0.043
+   ],
+   [
+    292.0,
+    0.0384
+   ],
+   [
+    312.0,
+    0.0328
+   ],
+   [
+    328.0,
+    0.0285
+   ],
+   [
+    371.0,
+    0.021
+   ],
+   [
+    371.0,
+    0.0207
+   ],
+   [
+    383.0,
+    0.0204
+   ]
+  ],
+  "used": [
+   [
+    312,
+    0.0316,
+    "qh322",
+    "KL 0.032"
+   ]
+  ],
+  "xr": [
+   190,
+   395
+  ],
+  "yr": [
+   0,
+   0.13
+  ],
+  "foot": "Measured by Kindling AI on text the model wrote itself. The other dots are other sizes in the same weights repo."
+ },
+ "weights_text": [
+  "| Weights | Used on | Size | KL divergence |\n|---|---|---|---|\n| **EXLR8 qh322** | 4x DGX Spark | 312 GB | 0.0316 |",
+  "The numbers come from the [model card](https://huggingface.co/kindlingai/glm-5.3-exlr8-k2-k3-k4). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.",
+  "**What the name means.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. qh322 means 3.22 bits per expert weight on average, with extra tuning that adds no size."
+ ]
+}

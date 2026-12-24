@@ -101,5 +101,6 @@
    "grade": "A",
    "how": "Our run, 2026-12-24, tesserax 0.8.20, with 1 and 2 agents. Thinking was off: with it on, one answer hit the 8,192-token limit."
   }
- ]
+ ],
+ "realmark_sessions": "1 and 2 sessions"
 }

@@ -29,6 +29,8 @@ To run it without a clone, replace `./dgx-spark-4x` with the `git+https://...` a
 
 **The first start is slow.** It downloads about 627 GB on each Spark. After that, our first start took almost 2 hours, with long stretches where nothing was printed. Our weights came over the network, so a local SSD may be faster. Close other programs first and leave swap on: while loading, free memory fell to about 1 GiB and swap use peaked at 16 GB.
 
+**If the start ends with `rank 1 never reached round 6`** (the numbers can differ), that Spark was still loading. Once the first Spark has finished loading, tesserax 0.8.20 waits 5 minutes for the others, and `--join-timeout` does not change that. Keep the weights on a local disk of every Spark so they load at about the same speed. If one Spark is still slower, make it the first one (`--rank 0`).
+
 The drafter and the vision files are licensed for non-commercial use only (CC BY-NC-ND 4.0).
 
 ## Measured speed

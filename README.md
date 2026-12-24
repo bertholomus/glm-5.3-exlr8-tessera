@@ -11,11 +11,11 @@ Tested settings for running GLM-5.3 with [Tessera](https://github.com/kindlingai
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | 2<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 4x DGX Spark, 512 GB | [GLM-5.3 qh322](#4x-dgx-spark-512-gb-glm-53-qh322) | **67.0** | **74.1** (2 sessions) | **1,544** (32K) | 393,216 | 393,216 fp8 |
+| 4x&nbsp;DGX&nbsp;Spark, 512&nbsp;GB | [GLM-5.3 qh322](#4x-dgx-spark-512-gb-glm-53-qh322) | **67.0** | **74.1** | **1,544** | 393,216 | 393,216&nbsp;fp8 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe

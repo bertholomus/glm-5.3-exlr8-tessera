@@ -6,7 +6,7 @@
 
 Tested settings for running GLM-5.3 with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
 
-**[Speed](#measured-speed) · [Run it](#run-a-recipe) · [Connect your app](#connect-your-app) · [The weights](#the-weights) · [License](#license)**
+**[Speed](#measured-speed) · [Run it](#run-a-recipe) · [Connect your app](#connect-your-app) · [Answer quality](#answer-quality) · [The weights](#the-weights) · [License](#license)**
 
 ## Measured speed
 
@@ -20,7 +20,7 @@ Speeds are tok/s. One session writes code; many sessions are the total of all of
 
 ## Run a recipe
 
-The table shows the oldest tesserax each recipe works with. To install 0.8.20:
+Install tesserax 0.8.20 or newer. If `tesserax --version` shows an older one:
 
 ```bash
 npm install -g @kindlingai/tessera@0.8.20

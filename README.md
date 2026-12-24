@@ -57,7 +57,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 ![RealMark results](docs/realmark.svg)
 
-[RealMark](https://github.com/kindlingai/realmark) times the short back-and-forth steps an agent makes on a long history, with 1, 2 and 4 sessions.
+[RealMark](https://github.com/kindlingai/realmark) times the short back-and-forth steps an agent makes on a long history, with 1 and 2 sessions.
 <!-- quality:end -->
 
 <!-- weights:start -->

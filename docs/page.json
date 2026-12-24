@@ -92,5 +92,14 @@
   "| Weights | Used on | Size | KL divergence |\n|---|---|---|---|\n| **EXLR8 qh322** | 4x DGX Spark | 312 GB | 0.0316 |",
   "The numbers come from the [model card](https://huggingface.co/kindlingai/glm-5.3-exlr8-k2-k3-k4). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.",
   "**What the name means.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. qh322 means 3.22 bits per expert weight on average, with extra tuning that adds no size."
+ ],
+ "realmark": [
+  {
+   "title": "EXLR8 qh322",
+   "hardware": "4x DGX Spark",
+   "score": 1416.9,
+   "grade": "A",
+   "how": "Our run, 2026-12-24, tesserax 0.8.20, with 1 and 2 agents. Thinking was off: with it on, one answer hit the 8,192-token limit."
+  }
  ]
 }
